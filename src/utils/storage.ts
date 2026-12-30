@@ -1,11 +1,12 @@
 import { BookPreferences, BookStatePersist, CoverConfig } from '../types/book';
 
-const STORAGE_KEY = 'shiguangzhi_photobook_2026_v1';
+const STORAGE_KEY = 'shiguangzhi_photobook_2026_v2';
+const LEGACY_STORAGE_KEY = 'shiguangzhi_photobook_2026_v1';
 
 export const DEFAULT_COVER_CONFIG: CoverConfig = {
   title: '拾光志',
   year: '2026',
-  subtitle: '第一次出游 · 冬日徒步',
+  subtitle: '2026 · 山路 · 湖风 · 雪线',
   photoSrc: '/photos/2026/trip-24.jpg',
   photoAlt: '蓝天下的山脊与远山',
   photoPositionY: 50,
@@ -38,9 +39,18 @@ export const DEFAULT_PERSIST_STATE: BookStatePersist = {
 export function loadBookState(): BookStatePersist {
   if (typeof window === 'undefined') return DEFAULT_PERSIST_STATE;
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw =
+      window.localStorage.getItem(STORAGE_KEY) ??
+      window.localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!raw) return DEFAULT_PERSIST_STATE;
     const parsed = JSON.parse(raw) as Partial<BookStatePersist>;
+    const coverConfig = {
+      ...DEFAULT_COVER_CONFIG,
+      ...(parsed.coverConfig ?? {}),
+    };
+    if (coverConfig.subtitle === '第一次出游 · 冬日徒步') {
+      coverConfig.subtitle = DEFAULT_COVER_CONFIG.subtitle;
+    }
     return {
       customSpreads: Array.isArray(parsed.customSpreads)
         ? parsed.customSpreads
@@ -60,10 +70,7 @@ export function loadBookState(): BookStatePersist {
         ...DEFAULT_PREFERENCES,
         ...(parsed.preferences ?? {}),
       },
-      coverConfig: {
-        ...DEFAULT_COVER_CONFIG,
-        ...(parsed.coverConfig ?? {}),
-      },
+      coverConfig,
     };
   } catch {
     return DEFAULT_PERSIST_STATE;
