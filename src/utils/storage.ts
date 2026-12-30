@@ -1,14 +1,14 @@
 import { BookPreferences, BookStatePersist, CoverConfig } from '../types/book';
 
-const STORAGE_KEY = 'shiguangzhi_photobook_v1';
+const STORAGE_KEY = 'shiguangzhi_photobook_2026_v1';
 
 export const DEFAULT_COVER_CONFIG: CoverConfig = {
-  title: '我们的十年',
-  year: '2016 — 2026',
-  subtitle: '把散落在十年里的日常与光线，\n安静地装订进这一册。',
-  photoSrc: '/src/assets/images/plate_cafe_morning_1798610259573.jpg',
-  photoAlt: '阳光洒满窗边的温暖晨光纪念封面',
-  photoPositionY: 42,
+  title: '拾光志',
+  year: '2026',
+  subtitle: '第一次出游 · 冬日徒步',
+  photoSrc: '/photos/2026/trip-24.jpg',
+  photoAlt: '蓝天下的山脊与远山',
+  photoPositionY: 50,
 };
 
 export const DEFAULT_PREFERENCES: BookPreferences = {
@@ -23,13 +23,13 @@ export const DEFAULT_PREFERENCES: BookPreferences = {
 export const DEFAULT_PERSIST_STATE: BookStatePersist = {
   customSpreads: [],
   marginalia: {
-    'spread-kyoto-rain': {
-      spreadId: 'spread-kyoto-rain',
-      text: '伞面滴落的雨水敲打青石板，巷口的灯笼暖得像一盏刚温好的清酒。',
-      updatedAt: '2026-10-14',
+    'spread-departure': {
+      spreadId: 'spread-departure',
+      text: '车窗外的树影一晃而过，今天从这里开始。',
+      updatedAt: '2026-01-17',
     },
   },
-  stampedSpreads: ['spread-kyoto-rain', 'spread-coastal-train'],
+  stampedSpreads: ['spread-departure', 'spread-ridge'],
   bookmarkSpreadIndex: 2,
   preferences: DEFAULT_PREFERENCES,
   coverConfig: DEFAULT_COVER_CONFIG,

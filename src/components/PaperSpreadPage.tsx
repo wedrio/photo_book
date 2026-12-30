@@ -65,7 +65,7 @@ const PhotoFrame: React.FC<{
 
   return (
     <div
-      className={`group relative overflow-hidden bg-[#d8d0c2] select-none ${className}`}
+      className={`group relative overflow-hidden bg-[#f7f4ee] select-none ${className}`}
       data-interactive="true"
       onClick={(e) => {
         e.stopPropagation();
@@ -91,7 +91,7 @@ const PhotoFrame: React.FC<{
           referrerPolicy="no-referrer"
           draggable={false}
           onError={() => setFailed(true)}
-          className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] ${imgClassName}`}
+          className={`w-full h-full object-contain transition-opacity duration-300 ${imgClassName}`}
         />
       ) : (
         <div className="w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-br from-[#35302a] to-[#1f1c18] text-[#dfd6c8]">
@@ -132,6 +132,13 @@ const PhotoFrame: React.FC<{
       )}
     </div>
   );
+};
+
+const photoAspectClass = (photo?: PhotoMeta) => {
+  if (photo?.aspect === '3/4') return 'aspect-[3/4]';
+  if (photo?.aspect === '4/3') return 'aspect-[4/3]';
+  if (photo?.aspect === '1/1') return 'aspect-square';
+  return 'aspect-[16/9]';
 };
 
 /** Compact interactive cinnabar seal stamp */
@@ -312,15 +319,14 @@ export const PaperSpreadPage: React.FC<PaperSpreadPageProps> = ({
   if (spread.template === 'cover' && side === 'right') {
     return (
       <div className="group relative w-full h-full print-cover-white flex flex-col select-none overflow-hidden">
-        {/* Top ~54% full-bleed photograph (classic ~3:2 proportion) */}
-        <div className="relative h-[54%] w-full overflow-hidden bg-[#dcd6cc] shrink-0">
+        {/* A full-frame photograph keeps its original proportions inside a quiet paper mount. */}
+        <div className="relative h-[54%] w-[88%] mx-auto mt-7 overflow-hidden bg-[#f7f4ee] border border-[#1e1b18]/10 shadow-[0_10px_24px_rgba(38,29,20,0.12)] shrink-0">
           <img
             src={activeCover.photoSrc}
             alt={activeCover.photoAlt}
             referrerPolicy="no-referrer"
             draggable={false}
-            className="w-full h-full object-cover"
-            style={{ objectPosition: `50% ${activeCover.photoPositionY}%` }}
+            className="w-full h-full object-contain"
           />
           {onOpenCoverEditor && (
             <button
@@ -527,7 +533,7 @@ export const PaperSpreadPage: React.FC<PaperSpreadPageProps> = ({
                 spreadTitle={spread.title}
                 loupeEnabled={loupeEnabled}
                 onOpenLightbox={onOpenLightbox}
-                className="w-full aspect-[4/3] shadow-[0_10px_28px_rgba(25,18,12,0.12)]"
+                className={`w-full ${photoAspectClass(spread.primaryPhoto)} shadow-[0_10px_28px_rgba(25,18,12,0.12)]`}
               />
             )}
 
@@ -589,7 +595,7 @@ export const PaperSpreadPage: React.FC<PaperSpreadPageProps> = ({
                     alt={item.primaryPhoto.alt}
                     referrerPolicy="no-referrer"
                     draggable={false}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full object-contain transition-opacity duration-300"
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-[10px] text-[#7a7266]">
@@ -642,7 +648,7 @@ export const PaperSpreadPage: React.FC<PaperSpreadPageProps> = ({
                   spreadTitle={spread.title}
                   loupeEnabled={loupeEnabled}
                   onOpenLightbox={onOpenLightbox}
-                  className="w-full aspect-[4/3]"
+                  className={`w-full ${photoAspectClass(spread.primaryPhoto)}`}
                 />
                 <p
                   className="mt-2 text-[10.5px] text-center text-[#5c5449] tracking-wide truncate"
@@ -661,7 +667,7 @@ export const PaperSpreadPage: React.FC<PaperSpreadPageProps> = ({
                   spreadTitle={spread.title}
                   loupeEnabled={loupeEnabled}
                   onOpenLightbox={onOpenLightbox}
-                  className="w-full aspect-[3/4]"
+                  className={`w-full ${photoAspectClass(sec2)}`}
                 />
               </div>
             )}
@@ -687,7 +693,7 @@ export const PaperSpreadPage: React.FC<PaperSpreadPageProps> = ({
                   spreadTitle={spread.title}
                   loupeEnabled={loupeEnabled}
                   onOpenLightbox={onOpenLightbox}
-                  className="w-full aspect-[3/4] max-h-[410px]"
+                  className={`w-full ${photoAspectClass(spread.primaryPhoto)} max-h-[410px]`}
                 />
               </div>
             )}
@@ -921,7 +927,7 @@ export const PaperSpreadPage: React.FC<PaperSpreadPageProps> = ({
                     spreadTitle={spread.title}
                     loupeEnabled={loupeEnabled}
                     onOpenLightbox={onOpenLightbox}
-                    className="w-full aspect-[3/4]"
+                  className={`w-full ${photoAspectClass(sec2)}`}
                   />
                   <div className="text-[8.5px] text-center text-[#756d62] mt-1 truncate">
                     {sec2.caption}
@@ -982,7 +988,7 @@ export const PaperSpreadPage: React.FC<PaperSpreadPageProps> = ({
         <div className="flex-1 flex flex-col justify-between gap-2.5 min-h-0 py-1.5">
           {/* Dominant fine-art vertical detail frame */}
           <div className="flex-1 min-h-0 flex flex-col items-center justify-center">
-            <div className="relative w-[84%] max-h-[96%] h-full p-1.5 bg-[#fdfcf9] shadow-[0_12px_28px_rgba(24,18,12,0.12)] border border-[#1e1b18]/6">
+            <div className={`relative w-[84%] max-h-[96%] h-auto ${photoAspectClass(sec1)} p-1.5 bg-[#fdfcf9] shadow-[0_12px_28px_rgba(24,18,12,0.12)] border border-[#1e1b18]/6`}>
               {spread.template === 'scrapbook' && (
                 <div className="washi-tape absolute -top-2 left-1/2 -translate-x-1/2 w-14 h-3.5 rotate-[2deg] z-10" />
               )}
