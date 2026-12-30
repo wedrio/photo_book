@@ -78,8 +78,8 @@ export const CoverEditorModal: React.FC<CoverEditorModalProps> = ({
             >
               定制打印封面
             </h2>
-            <p className="text-xs text-[#9e968b] mt-0.5">
-              满版照片 + 纯白哑光书腰 · 修改后自动保存在本地
+              <p className="text-xs text-[#9e968b] mt-0.5">
+              原图比例完整保留 · 纯白哑光书腰 · 修改后自动保存在本地
             </p>
           </div>
           <button
@@ -95,13 +95,12 @@ export const CoverEditorModal: React.FC<CoverEditorModalProps> = ({
         <div className="flex-1 overflow-y-auto p-6 grid grid-cols-1 md:grid-cols-[260px_1fr] gap-6 items-start">
           {/* Live print-cover preview */}
           <div className="mx-auto w-full max-w-[260px] aspect-[47/59] rounded-r-[4px] overflow-hidden shadow-[0_18px_40px_rgba(0,0,0,0.55)] print-cover-white flex flex-col relative">
-            <div className="relative h-[54%] w-full overflow-hidden bg-[#d9d3c9] shrink-0">
+            <div className="relative h-[54%] w-[88%] mx-auto mt-4 overflow-hidden bg-[#f7f4ee] border border-white/10 shrink-0">
               <img
                 src={draft.photoSrc}
                 alt={draft.photoAlt}
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
-                style={{ objectPosition: `50% ${draft.photoPositionY}%` }}
+                className="w-full h-full object-contain"
               />
             </div>
             <div className="flex-1 flex flex-col items-center justify-between px-5 py-4 text-center text-[#2b2621]">
@@ -177,28 +176,8 @@ export const CoverEditorModal: React.FC<CoverEditorModalProps> = ({
               />
             </div>
 
-            <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs text-[#b9b0a4]">
-                  照片上下构图
-                </label>
-                <span
-                  className="text-[11px] text-[#9e968b] tabular-nums"
-                  style={{ fontFamily: 'var(--font-mono-exif)' }}
-                >
-                  {draft.photoPositionY}%
-                </span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={100}
-                value={draft.photoPositionY}
-                onChange={(e) =>
-                  setDraft({ ...draft, photoPositionY: Number(e.target.value) })
-                }
-                className="w-full accent-[#d4b67d] cursor-pointer"
-              />
+            <div className="rounded-md border border-white/10 bg-white/[0.04] px-3 py-2 text-xs leading-relaxed text-[#a9a094]">
+              照片会按原始比例缩放到相框内，不会裁切边缘。横竖照片都能完整显示。
             </div>
 
             <div>
@@ -241,7 +220,7 @@ export const CoverEditorModal: React.FC<CoverEditorModalProps> = ({
                         src={p.src}
                         alt={p.alt}
                         referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-contain"
                       />
                     </button>
                   );
