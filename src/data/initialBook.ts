@@ -94,7 +94,7 @@ export const INITIAL_SPREADS: BookSpread[] = [
     location: '山村 · 林间坡道',
     weather: '晴 · 8°C',
     template: 'scrapbook',
-    primaryPhoto: photo('photo-forest-portrait', 6, '林间自拍的同行者', '“我们到哪了？”答案是，再往前一点。', '2026.01.17', '4/3'),
+    primaryPhoto: photo('photo-forest-portrait', 6, '林间自拍的同行者', '“我们到哪了？”答案是，再往前一点。', '2026.01.17', '16/9'),
     secondaryPhotos: [
       photo('photo-forest-path', 7, '鞋尖与林间小路', '低头，是脚下的路。'),
       photo('photo-forest-camera', 8, '双手与山路的视角', '抬头，是前面的人。'),

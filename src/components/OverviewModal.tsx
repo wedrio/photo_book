@@ -105,13 +105,13 @@ export const OverviewModal: React.FC<OverviewModalProps> = ({
                           src={sp.primaryPhoto.src}
                           alt={sp.primaryPhoto.alt}
                           referrerPolicy="no-referrer"
-                          className="w-full h-full object-contain opacity-92 transition-opacity duration-300"
+                          className="w-full h-full object-cover opacity-95 group-hover:scale-[1.03] transition-transform duration-500"
                         />
                         <img
                           src={sp.secondaryPhotos[0].src}
                           alt={sp.secondaryPhotos[0].alt}
                           referrerPolicy="no-referrer"
-                          className="w-full h-full object-contain opacity-92 transition-opacity duration-300"
+                          className="w-full h-full object-cover opacity-95 group-hover:scale-[1.03] transition-transform duration-500"
                         />
                       </div>
                     ) : (
@@ -119,7 +119,7 @@ export const OverviewModal: React.FC<OverviewModalProps> = ({
                         src={sp.primaryPhoto.src}
                         alt={sp.primaryPhoto.alt}
                         referrerPolicy="no-referrer"
-                          className="w-full h-full object-contain opacity-90 transition-opacity duration-300"
+                        className="w-full h-full object-cover opacity-95 group-hover:scale-[1.03] transition-transform duration-500"
                       />
                     )
                   ) : (

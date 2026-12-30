@@ -41,7 +41,7 @@ export const CoverEditorModal: React.FC<CoverEditorModalProps> = ({
       }
       return acc;
     }, [])
-    .slice(0, 12);
+    .slice(0, 18);
 
   const handleUpload = async (file?: File) => {
     if (!file || !file.type.startsWith('image/')) return;
@@ -78,8 +78,8 @@ export const CoverEditorModal: React.FC<CoverEditorModalProps> = ({
             >
               定制打印封面
             </h2>
-              <p className="text-xs text-[#9e968b] mt-0.5">
-              原图比例完整保留 · 纯白哑光书腰 · 修改后自动保存在本地
+            <p className="text-xs text-[#9e968b] mt-0.5">
+              满版照片 · 纯白哑光书腰 · 修改后自动保存在本地
             </p>
           </div>
           <button
@@ -95,12 +95,13 @@ export const CoverEditorModal: React.FC<CoverEditorModalProps> = ({
         <div className="flex-1 overflow-y-auto p-6 grid grid-cols-1 md:grid-cols-[260px_1fr] gap-6 items-start">
           {/* Live print-cover preview */}
           <div className="mx-auto w-full max-w-[260px] aspect-[47/59] rounded-r-[4px] overflow-hidden shadow-[0_18px_40px_rgba(0,0,0,0.55)] print-cover-white flex flex-col relative">
-            <div className="relative h-[54%] w-[88%] mx-auto mt-4 overflow-hidden bg-[#f7f4ee] border border-white/10 shrink-0">
+            <div className="relative h-[54%] w-full overflow-hidden bg-[#eae5dc] shrink-0">
               <img
                 src={draft.photoSrc}
                 alt={draft.photoAlt}
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-contain"
+                className="w-full h-full object-cover"
+                style={{ objectPosition: `50% ${draft.photoPositionY}%` }}
               />
             </div>
             <div className="flex-1 flex flex-col items-center justify-between px-5 py-4 text-center text-[#2b2621]">
@@ -109,19 +110,19 @@ export const CoverEditorModal: React.FC<CoverEditorModalProps> = ({
                   className="text-[12px] tracking-[0.26em] pl-[0.26em] text-[#26221e]"
                   style={{ fontFamily: 'var(--font-serif-display)' }}
                 >
-                  {draft.title || '我们的十年'}
+                  {draft.title || '拾光志'}
                 </div>
                 <div
                   className="mt-1 text-[7.5px] tracking-[0.24em] pl-[0.24em] text-[#8d8579] tabular-nums"
                   style={{ fontFamily: 'var(--font-mono-exif)' }}
                 >
-                  {draft.year || '2016 — 2026'}
+                  {draft.year || '2026'}
                 </div>
               </div>
               <div className="text-[7.5px] leading-[1.85] tracking-[0.1em] text-[#756d62] whitespace-pre-line max-w-[175px]">
                 {draft.subtitle && draft.subtitle.trim().length > 0
                   ? draft.subtitle
-                  : '把散落在十年里的日常与光线，\n安静地装订进这一册。'}
+                  : '把散落在旅途里的日常与光线，\n安静地装订进这一册。'}
               </div>
             </div>
             <div className="pointer-events-none absolute inset-0 cover-sunlight-beam" />
@@ -145,7 +146,7 @@ export const CoverEditorModal: React.FC<CoverEditorModalProps> = ({
                   type="text"
                   value={draft.title}
                   onChange={(e) => setDraft({ ...draft, title: e.target.value })}
-                  placeholder="例如：我们的十年"
+                  placeholder="例如：拾光志"
                   className={inputClass}
                 />
               </div>
@@ -157,7 +158,7 @@ export const CoverEditorModal: React.FC<CoverEditorModalProps> = ({
                   type="text"
                   value={draft.year}
                   onChange={(e) => setDraft({ ...draft, year: e.target.value })}
-                  placeholder="例如：2016 — 2026"
+                  placeholder="例如：2026"
                   className={inputClass}
                 />
               </div>
@@ -171,13 +172,29 @@ export const CoverEditorModal: React.FC<CoverEditorModalProps> = ({
                 rows={2}
                 value={draft.subtitle ?? ''}
                 onChange={(e) => setDraft({ ...draft, subtitle: e.target.value })}
-                placeholder="例如：把散落在十年里的日常与光线，&#10;安静地装订进这一册。"
+                placeholder="例如：第一次出游 · 冬日徒步"
                 className={`${inputClass} resize-none`}
               />
             </div>
 
-            <div className="rounded-md border border-white/10 bg-white/[0.04] px-3 py-2 text-xs leading-relaxed text-[#a9a094]">
-              照片会按原始比例缩放到相框内，不会裁切边缘。横竖照片都能完整显示。
+            <div>
+              <div className="flex items-center justify-between text-xs text-[#b9b0a4] mb-1.5">
+                <label htmlFor="cover-position-y">封面构图（上下微调）</label>
+                <span className="tabular-nums text-[#8f877b]" style={{ fontFamily: 'var(--font-mono-exif)' }}>
+                  {draft.photoPositionY}%
+                </span>
+              </div>
+              <input
+                id="cover-position-y"
+                type="range"
+                min={0}
+                max={100}
+                value={draft.photoPositionY}
+                onChange={(e) =>
+                  setDraft({ ...draft, photoPositionY: Number(e.target.value) })
+                }
+                className="w-full accent-[#d4b67d] cursor-pointer"
+              />
             </div>
 
             <div>
@@ -200,7 +217,7 @@ export const CoverEditorModal: React.FC<CoverEditorModalProps> = ({
                 </button>
               </div>
 
-              <div className="grid grid-cols-6 gap-1.5">
+              <div className="grid grid-cols-6 gap-1.5 max-h-[132px] overflow-y-auto pr-0.5">
                 {bookPhotos.map((p) => {
                   const selected = draft.photoSrc === p.src;
                   return (
@@ -210,7 +227,7 @@ export const CoverEditorModal: React.FC<CoverEditorModalProps> = ({
                       onClick={() =>
                         setDraft({ ...draft, photoSrc: p.src, photoAlt: p.alt })
                       }
-                      className={`relative aspect-square rounded overflow-hidden border transition-all cursor-pointer ${
+                      className={`relative aspect-[4/3] rounded overflow-hidden border transition-all cursor-pointer ${
                         selected
                           ? 'border-[#d4b67d] ring-2 ring-[#d4b67d]/40'
                           : 'border-white/10 opacity-75 hover:opacity-100'
@@ -220,7 +237,7 @@ export const CoverEditorModal: React.FC<CoverEditorModalProps> = ({
                         src={p.src}
                         alt={p.alt}
                         referrerPolicy="no-referrer"
-                        className="w-full h-full object-contain"
+                        className="w-full h-full object-cover"
                       />
                     </button>
                   );

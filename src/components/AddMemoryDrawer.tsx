@@ -209,7 +209,7 @@ export const AddMemoryDrawer: React.FC<AddMemoryDrawerProps> = ({
                     <img
                       src={src}
                       alt={`已选照片 ${idx + 1}`}
-                      className="w-full h-full object-contain"
+                      className="w-full h-full object-cover"
                     />
                     <button
                       type="button"

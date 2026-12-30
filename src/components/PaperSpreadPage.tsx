@@ -65,7 +65,7 @@ const PhotoFrame: React.FC<{
 
   return (
     <div
-      className={`group relative overflow-hidden bg-[#f7f4ee] select-none ${className}`}
+      className={`group relative overflow-hidden bg-[#eae5dc] select-none ${className}`}
       data-interactive="true"
       onClick={(e) => {
         e.stopPropagation();
@@ -91,7 +91,7 @@ const PhotoFrame: React.FC<{
           referrerPolicy="no-referrer"
           draggable={false}
           onError={() => setFailed(true)}
-          className={`w-full h-full object-contain transition-opacity duration-300 ${imgClassName}`}
+          className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.018] ${imgClassName}`}
         />
       ) : (
         <div className="w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-br from-[#35302a] to-[#1f1c18] text-[#dfd6c8]">
@@ -136,7 +136,7 @@ const PhotoFrame: React.FC<{
 
 const photoAspectClass = (photo?: PhotoMeta) => {
   if (photo?.aspect === '3/4') return 'aspect-[3/4]';
-  if (photo?.aspect === '4/3') return 'aspect-[4/3]';
+  if (photo?.aspect === '4/3') return 'aspect-[3/2]';
   if (photo?.aspect === '1/1') return 'aspect-square';
   return 'aspect-[16/9]';
 };
@@ -300,33 +300,33 @@ export const PaperSpreadPage: React.FC<PaperSpreadPageProps> = ({
   onOpenPrint,
 }) => {
   const activeCover: CoverConfig = coverConfig ?? {
-    title: '我们的十年',
-    year: '2016 — 2026',
-    subtitle: '把散落在十年里的日常与光线，\n安静地装订进这一册。',
+    title: '拾光志',
+    year: '2026',
+    subtitle: '第一次出游 · 冬日徒步',
     photoSrc:
-      spread.primaryPhoto?.src ??
-      '/src/assets/images/plate_cafe_morning_1798610259573.jpg',
+      spread.primaryPhoto?.src ?? '/photos/2026/trip-24.jpg',
     photoAlt: spread.primaryPhoto?.alt ?? spread.title,
-    photoPositionY: 42,
+    photoPositionY: 50,
   };
 
   const bottomParagraph =
     activeCover.subtitle && activeCover.subtitle.trim().length > 0
       ? activeCover.subtitle
-      : '把散落在十年里的日常与光线，\n安静地装订进这一册。';
+      : '把散落在旅途里的日常与光线，\n安静地装订进这一册。';
 
-  // 1. PRINTABLE MINIMALIST FRONT COVER (Top 1/3 photo · Middle small title · Bottom short note)
+  // 1. PRINTABLE MINIMALIST FRONT COVER (Full-bleed top 54% photo · Airy white lower band)
   if (spread.template === 'cover' && side === 'right') {
     return (
       <div className="group relative w-full h-full print-cover-white flex flex-col select-none overflow-hidden">
-        {/* A full-frame photograph keeps its original proportions inside a quiet paper mount. */}
-        <div className="relative h-[54%] w-[88%] mx-auto mt-7 overflow-hidden bg-[#f7f4ee] border border-[#1e1b18]/10 shadow-[0_10px_24px_rgba(38,29,20,0.12)] shrink-0">
+        {/* Seamless edge-to-edge top cover photograph (~1.85:1 matching 16:9 hero photo cleanly) */}
+        <div className="relative h-[54%] w-full overflow-hidden bg-[#eae5dc] shrink-0">
           <img
             src={activeCover.photoSrc}
             alt={activeCover.photoAlt}
             referrerPolicy="no-referrer"
             draggable={false}
-            className="w-full h-full object-contain"
+            className="w-full h-full object-cover"
+            style={{ objectPosition: `50% ${activeCover.photoPositionY}%` }}
           />
           {onOpenCoverEditor && (
             <button
@@ -478,7 +478,7 @@ export const PaperSpreadPage: React.FC<PaperSpreadPageProps> = ({
             className="text-[9px] tracking-[0.22em] text-[#756d62]"
             style={{ fontFamily: 'var(--font-mono-exif)' }}
           >
-            OUR TEN YEARS · {activeCover.year}
+            ARCHIVE · {activeCover.year}
           </span>
         </div>
       </div>
@@ -576,7 +576,7 @@ export const PaperSpreadPage: React.FC<PaperSpreadPageProps> = ({
           </span>
         </div>
 
-        <div className="flex-1 grid grid-cols-2 gap-x-3 gap-y-3 content-start overflow-y-auto no-scrollbar py-1 min-h-0">
+        <div className="flex-1 grid grid-cols-3 gap-x-2.5 gap-y-4 content-center py-1 min-h-0">
           {contentChapters.map(({ spread: item, idx }, order) => (
             <button
               key={item.id}
@@ -586,16 +586,16 @@ export const PaperSpreadPage: React.FC<PaperSpreadPageProps> = ({
                 e.stopPropagation();
                 onJumpToSpread(idx);
               }}
-              className="group text-left flex flex-col gap-1 cursor-pointer"
+              className="group text-left flex flex-col gap-1.5 cursor-pointer"
             >
-              <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#ddd5c8] shadow-[0_3px_10px_rgba(24,18,12,0.08)]">
+              <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#e4ddd2] shadow-[0_3px_10px_rgba(24,18,12,0.1)]">
                 {item.primaryPhoto ? (
                   <img
                     src={item.primaryPhoto.src}
                     alt={item.primaryPhoto.alt}
                     referrerPolicy="no-referrer"
                     draggable={false}
-                  className="w-full h-full object-contain transition-opacity duration-300"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-[10px] text-[#7a7266]">
@@ -605,16 +605,16 @@ export const PaperSpreadPage: React.FC<PaperSpreadPageProps> = ({
               </div>
               <div className="flex items-baseline justify-between gap-1 px-0.5">
                 <span
-                  className="text-[11px] font-medium text-[#27221d] group-hover:text-[#b63b2d] transition-colors truncate"
+                  className="text-[10px] font-medium text-[#27221d] group-hover:text-[#b63b2d] transition-colors truncate"
                   style={{ fontFamily: 'var(--font-serif-display)' }}
                 >
-                  {String(order + 1).padStart(2, '0')} · {item.title}
+                  {String(order + 1).padStart(2, '0')} · {item.chapterLabel.replace(/^\d+\s*·\s*/, '')}
                 </span>
                 <span
-                  className="text-[9.5px] text-[#8d8579] tabular-nums shrink-0"
+                  className="text-[8.5px] text-[#8d8579] tabular-nums shrink-0"
                   style={{ fontFamily: 'var(--font-serif-num)' }}
                 >
-                  p.{String(idx * 2).padStart(2, '0')}
+                  {String(idx * 2).padStart(2, '0')}
                 </span>
               </div>
             </button>
@@ -631,18 +631,18 @@ export const PaperSpreadPage: React.FC<PaperSpreadPageProps> = ({
   const sec2 = spread.secondaryPhotos?.[1];
 
   if (side === 'left') {
-    // Scrapbook left: hero polaroid with washi tape + overlapping mini photo
+    // Scrapbook left: balanced dual stacked polaroids with washi tape — zero overlap over captions!
     if (spread.template === 'scrapbook') {
       return (
         <div className="relative w-full h-full paper-surface flex flex-col px-5 py-4 overflow-hidden">
           <div className="pointer-events-none absolute inset-0 gutter-left" />
           <PageChromeTop />
 
-          <div className="relative flex-1 flex items-center justify-center min-h-0 py-2">
+          <div className="relative flex-1 flex flex-col items-center justify-center gap-2.5 min-h-0 py-0.5">
             {spread.primaryPhoto && (
-              <div className="relative w-[94%] bg-[#fcfbf8] p-2.5 pb-5 shadow-[0_12px_30px_rgba(28,20,12,0.15)] rotate-[-1.8deg] hover:rotate-0 transition-transform duration-500">
-                <div className="washi-tape absolute -top-2.5 left-8 w-16 h-4 rotate-[-6deg] z-10" />
-                <div className="washi-tape absolute -top-2 right-8 w-14 h-4 rotate-[7deg] z-10" />
+              <div className="relative w-[88%] bg-[#fcfbf8] p-1.5 pb-3 shadow-[0_10px_26px_rgba(28,20,12,0.14)] rotate-[-1.4deg] hover:rotate-0 transition-transform duration-500 self-start ml-0.5">
+                <div className="washi-tape absolute -top-2 left-7 w-14 h-3.5 rotate-[-5deg] z-10" />
+                <div className="washi-tape absolute -top-1.5 right-7 w-12 h-3 rotate-[6deg] z-10" />
                 <PhotoFrame
                   photo={spread.primaryPhoto}
                   spreadTitle={spread.title}
@@ -651,7 +651,7 @@ export const PaperSpreadPage: React.FC<PaperSpreadPageProps> = ({
                   className={`w-full ${photoAspectClass(spread.primaryPhoto)}`}
                 />
                 <p
-                  className="mt-2 text-[10.5px] text-center text-[#5c5449] tracking-wide truncate"
+                  className="mt-1.5 text-[10px] text-center text-[#5c5449] tracking-wide truncate"
                   style={{ fontFamily: 'var(--font-serif-display)' }}
                 >
                   {spread.primaryPhoto.caption}
@@ -660,8 +660,8 @@ export const PaperSpreadPage: React.FC<PaperSpreadPageProps> = ({
             )}
 
             {sec2 && (
-              <div className="hidden sm:block absolute bottom-3 right-2 w-[31%] bg-[#fcfbf8] p-1.5 pb-3 shadow-[0_10px_22px_rgba(20,15,10,0.22)] rotate-[5.5deg] hover:rotate-[1deg] transition-transform duration-300 z-10">
-                <div className="washi-tape absolute -top-1.5 left-1/2 -translate-x-1/2 w-9 h-2.5 rotate-[-4deg]" />
+              <div className="relative w-[74%] bg-[#fcfbf8] p-1.5 pb-2.5 shadow-[0_10px_22px_rgba(22,16,10,0.16)] rotate-[1.8deg] hover:rotate-0 transition-transform duration-500 self-end mr-1">
+                <div className="washi-tape absolute -top-2 left-1/2 -translate-x-1/2 w-12 h-3 rotate-[-3deg] z-10" />
                 <PhotoFrame
                   photo={sec2}
                   spreadTitle={spread.title}
@@ -669,6 +669,9 @@ export const PaperSpreadPage: React.FC<PaperSpreadPageProps> = ({
                   onOpenLightbox={onOpenLightbox}
                   className={`w-full ${photoAspectClass(sec2)}`}
                 />
+                <p className="mt-1 text-[9.5px] text-center text-[#6c6459] truncate">
+                  {sec2.caption}
+                </p>
               </div>
             )}
           </div>
@@ -687,7 +690,7 @@ export const PaperSpreadPage: React.FC<PaperSpreadPageProps> = ({
 
           <div className="flex-1 flex flex-col items-center justify-center min-h-0 py-2">
             {spread.primaryPhoto && (
-              <div className="w-[88%] max-h-[90%] p-2 bg-[#fdfcf9] shadow-[0_12px_28px_rgba(26,20,14,0.12)] border border-[#1e1b18]/6">
+              <div className="w-[88%] p-2 bg-[#fdfcf9] shadow-[0_12px_28px_rgba(26,20,14,0.12)] border border-[#1e1b18]/6">
                 <PhotoFrame
                   photo={spread.primaryPhoto}
                   spreadTitle={spread.title}
@@ -709,36 +712,44 @@ export const PaperSpreadPage: React.FC<PaperSpreadPageProps> = ({
       );
     }
 
-    // Documentary / Panorama / Epilogue left: dramatic dominant full-width plate!
+    // Documentary / Panorama / Epilogue left: museum-grade aspect-matched horizontal plate with balanced whitespace
     return (
-      <div className="relative w-full h-full paper-surface flex flex-col px-4 sm:px-5 py-4 overflow-hidden">
+      <div className="relative w-full h-full paper-surface flex flex-col px-5 py-4 overflow-hidden">
         <div className="pointer-events-none absolute inset-0 gutter-left" />
         <PageChromeTop />
 
-        <div className="flex-1 flex flex-col justify-center min-h-0 py-1.5">
+        <div className="flex-1 flex flex-col justify-center min-h-0 py-2">
           {spread.primaryPhoto && (
-            <PhotoFrame
-              photo={spread.primaryPhoto}
-              spreadTitle={spread.title}
-              loupeEnabled={loupeEnabled}
-              onOpenLightbox={onOpenLightbox}
-              className="w-full flex-1 min-h-0 shadow-[0_10px_28px_rgba(22,16,10,0.14)]"
-            />
+            <div className="w-full space-y-3">
+              <div className="flex items-center justify-between text-[9px] tracking-[0.22em] text-[#9b9387] px-0.5">
+                <span style={{ fontFamily: 'var(--font-mono-exif)' }}>
+                  PLATE {String(spreadIndex).padStart(2, '0')}A
+                </span>
+                <span>{spread.weather ?? spread.location}</span>
+              </div>
+              <PhotoFrame
+                photo={spread.primaryPhoto}
+                spreadTitle={spread.title}
+                loupeEnabled={loupeEnabled}
+                onOpenLightbox={onOpenLightbox}
+                className={`w-full ${photoAspectClass(spread.primaryPhoto)} shadow-[0_14px_32px_rgba(22,16,10,0.16)]`}
+              />
+              <div className="pt-1 flex flex-col gap-1.5 px-0.5">
+                <div className="w-7 h-px bg-[#b63b2d]/45" />
+                <p
+                  className="text-[11.5px] leading-relaxed text-[#433d35]"
+                  style={{ fontFamily: 'var(--font-serif-display)' }}
+                >
+                  {spread.primaryPhoto.caption}
+                </p>
+                {spread.subtitle && (
+                  <p className="text-[9.5px] tracking-[0.14em] text-[#8d8579]">
+                    {spread.subtitle}
+                  </p>
+                )}
+              </div>
+            </div>
           )}
-          <div className="pt-2 flex items-baseline justify-between gap-2 shrink-0">
-            <span
-              className="text-[11px] text-[#4c453c] truncate"
-              style={{ fontFamily: 'var(--font-serif-display)' }}
-            >
-              {spread.primaryPhoto?.caption}
-            </span>
-            <span
-              className="text-[9px] tracking-[0.18em] text-[#8d8579] shrink-0"
-              style={{ fontFamily: 'var(--font-mono-exif)' }}
-            >
-              PLATE {String(spreadIndex).padStart(2, '0')}A
-            </span>
-          </div>
         </div>
 
         <PageChromeBottom />
@@ -838,25 +849,25 @@ export const PaperSpreadPage: React.FC<PaperSpreadPageProps> = ({
         <PageChromeTop />
 
         <div className="flex-1 flex flex-col justify-between gap-3 min-h-0 py-1.5">
-          {/* Upper dominant second ocean photo */}
-          <div className="flex-1 min-h-0 flex flex-col gap-1.5">
+          {/* Upper aspect-matched panorama plate */}
+          <div className="flex-1 min-h-0 flex flex-col justify-center gap-2">
             <PhotoFrame
               photo={sec1}
               spreadTitle={spread.title}
               loupeEnabled={loupeEnabled}
               onOpenLightbox={onOpenLightbox}
-              className="w-full flex-1 min-h-0 shadow-[0_10px_26px_rgba(24,18,12,0.13)]"
+              className={`w-full ${photoAspectClass(sec1)} shadow-[0_12px_28px_rgba(24,18,12,0.15)]`}
             />
-            <div className="flex items-center justify-between text-[9.5px] text-[#7b7367] shrink-0">
-              <span>{sec1.caption}</span>
-              <span style={{ fontFamily: 'var(--font-mono-exif)' }}>
+            <div className="flex items-center justify-between text-[9.5px] text-[#7b7367] shrink-0 px-0.5">
+              <span className="truncate">{sec1.caption}</span>
+              <span className="shrink-0" style={{ fontFamily: 'var(--font-mono-exif)' }}>
                 PLATE {String(spreadIndex).padStart(2, '0')}B
               </span>
             </div>
           </div>
 
           {/* Lower balanced scrapbook row: Ticket stub + concise caption + seal */}
-          <div className="flex items-end justify-between gap-3 shrink-0 pt-1">
+          <div className="flex items-end justify-between gap-3 shrink-0 pt-2 border-t border-[#1e1b18]/8">
             {spread.ticketStub && (
               <VintageTicketStub ticket={spread.ticketStub} date={spread.date} />
             )}
@@ -908,28 +919,28 @@ export const PaperSpreadPage: React.FC<PaperSpreadPageProps> = ({
         <PageChromeTop />
 
         <div className="flex-1 flex flex-col justify-between gap-2.5 min-h-0 py-1.5">
-          <div className="flex-1 grid grid-cols-[1.28fr_0.72fr] gap-2.5 min-h-0">
-            {/* Tall vertical twilight moon & pine */}
+          <div className="flex-1 grid grid-cols-[1.24fr_0.76fr] gap-3 min-h-0 items-center">
+            {/* Tall vertical 2:3 closing photo matched to real portrait ratio */}
             <PhotoFrame
               photo={sec1}
               spreadTitle={spread.title}
               loupeEnabled={loupeEnabled}
               onOpenLightbox={onOpenLightbox}
-              className="w-full h-full min-h-0 shadow-[0_10px_26px_rgba(18,16,24,0.16)]"
+              className="w-full aspect-[2/3] max-h-full shadow-[0_12px_28px_rgba(18,16,24,0.16)]"
             />
 
-            {/* Right companion column: dawn inset photo + minimal typography + seal */}
-            <div className="flex flex-col justify-between min-h-0 gap-2">
+            {/* Right companion column: landscape inset polaroid + minimal typography + seal */}
+            <div className="h-full flex flex-col justify-between min-h-0 gap-3 py-1">
               {sec2 && (
-                <div className="bg-[#fcfbf8] p-1 pb-2.5 shadow-[0_6px_16px_rgba(20,16,12,0.12)]">
+                <div className="bg-[#fcfbf8] p-1 pb-2.5 shadow-[0_8px_18px_rgba(20,16,12,0.13)] rotate-[1.4deg]">
                   <PhotoFrame
                     photo={sec2}
                     spreadTitle={spread.title}
                     loupeEnabled={loupeEnabled}
                     onOpenLightbox={onOpenLightbox}
-                  className={`w-full ${photoAspectClass(sec2)}`}
+                    className={`w-full ${photoAspectClass(sec2)}`}
                   />
-                  <div className="text-[8.5px] text-center text-[#756d62] mt-1 truncate">
+                  <div className="text-[8.5px] text-center text-[#756d62] mt-1.5 truncate">
                     {sec2.caption}
                   </div>
                 </div>
@@ -986,9 +997,9 @@ export const PaperSpreadPage: React.FC<PaperSpreadPageProps> = ({
         <PageChromeTop />
 
         <div className="flex-1 flex flex-col justify-between gap-2.5 min-h-0 py-1.5">
-          {/* Dominant fine-art vertical detail frame */}
-          <div className="flex-1 min-h-0 flex flex-col items-center justify-center">
-            <div className={`relative w-[84%] max-h-[96%] h-auto ${photoAspectClass(sec1)} p-1.5 bg-[#fdfcf9] shadow-[0_12px_28px_rgba(24,18,12,0.12)] border border-[#1e1b18]/6`}>
+          {/* Clean aspect-matched archival plate */}
+          <div className="flex-1 min-h-0 flex flex-col items-center justify-center py-2">
+            <div className={`relative w-[94%] p-2 bg-[#fdfcf9] shadow-[0_12px_28px_rgba(24,18,12,0.13)] border border-[#1e1b18]/6 ${spread.template === 'scrapbook' ? 'pb-4 rotate-[0.8deg]' : 'pb-3.5'}`}>
               {spread.template === 'scrapbook' && (
                 <div className="washi-tape absolute -top-2 left-1/2 -translate-x-1/2 w-14 h-3.5 rotate-[2deg] z-10" />
               )}
@@ -997,8 +1008,13 @@ export const PaperSpreadPage: React.FC<PaperSpreadPageProps> = ({
                 spreadTitle={spread.title}
                 loupeEnabled={loupeEnabled}
                 onOpenLightbox={onOpenLightbox}
-                className="w-full h-full"
+                className={`w-full ${photoAspectClass(sec1)}`}
               />
+              {sec1.caption && (
+                <p className="mt-2 text-[9.5px] text-center text-[#6e665b] truncate px-1">
+                  {sec1.caption}
+                </p>
+              )}
             </div>
           </div>
 
