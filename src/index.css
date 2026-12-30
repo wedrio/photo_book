@@ -1,0 +1,380 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif-display: "Noto Serif SC", "Cormorant Garamond", Georgia, serif;
+  --font-serif-num: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+  --font-sans-ui: "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono-exif: "JetBrains Mono", ui-monospace, monospace;
+  --font-handwriting: "Long Cang", "Klee One", "Noto Serif SC", cursive;
+}
+
+:root {
+  --paper-base: #f6f3ec;
+  --paper-warm: #efeae0;
+  --paper-edge: #e2dacb;
+  --ink-primary: #1e1b18;
+  --ink-secondary: #5c554d;
+  --ink-muted: #847c72;
+  --accent-seal: #b63b2d;
+  --accent-foil: #c7a974;
+  --cloth-cover: #23201d;
+  --cloth-spine: #191614;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: var(--font-sans-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Desk background themes */
+.desk-walnut {
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 42%, rgba(92, 68, 49, 0.42) 0%, rgba(28, 22, 18, 0.94) 68%, #13100d 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 240, 220, 0.015) 0px,
+      rgba(255, 240, 220, 0.015) 2px,
+      transparent 2px,
+      transparent 11px
+    ),
+    #1b1612;
+  color: #ede6da;
+}
+
+.desk-darkroom {
+  background:
+    radial-gradient(ellipse 75% 60% at 50% 40%, rgba(56, 62, 70, 0.34) 0%, rgba(15, 17, 20, 0.96) 72%, #090a0c 100%),
+    #0e1012;
+  color: #e6e8eb;
+}
+
+.desk-linen {
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 36%, rgba(255, 255, 255, 0.85) 0%, rgba(226, 220, 209, 0.72) 68%, #cfc7b8 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(80, 68, 52, 0.018) 0px,
+      rgba(80, 68, 52, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    #dcd5c7;
+  color: #211d18;
+}
+
+/* Archival cotton paper grain */
+.paper-surface {
+  background-color: var(--paper-base);
+  background-image:
+    radial-gradient(ellipse at 50% 50%, rgba(255, 252, 245, 0.65) 0%, rgba(235, 228, 214, 0.45) 100%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.036'/%3E%3C/svg%3E");
+  color: var(--ink-primary);
+}
+
+/* Fine linen hardcover texture */
+.cloth-cover-surface {
+  background-color: #211e1b;
+  background-image:
+    linear-gradient(125deg, rgba(255, 245, 224, 0.05) 0%, transparent 45%, rgba(0, 0, 0, 0.32) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.14) 0px,
+      rgba(0, 0, 0, 0.14) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* Endpaper subtle dark olive-slate marbled tone */
+.endpaper-surface {
+  background-color: #2d2a26;
+  background-image:
+    radial-gradient(ellipse at 30% 25%, rgba(199, 169, 116, 0.09) 0%, transparent 55%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.014) 0px,
+      rgba(255, 255, 255, 0.014) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+}
+
+/* Gold foil embossed cover text */
+.foil-text {
+  background: linear-gradient(
+    115deg,
+    #b79355 0%,
+    #e5cfa0 36%,
+    #d2b073 54%,
+    #f3e4bf 70%,
+    #a98448 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.55));
+  transition: background-position 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Realistic 3D book container & sheets */
+.book-stage {
+  perspective: 2600px;
+  perspective-origin: 50% 48%;
+}
+
+.book-rig {
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.book-sheet {
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.book-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.book-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Spine gutter shadows */
+.gutter-left {
+  background: linear-gradient(
+    to left,
+    rgba(28, 22, 16, 0.24) 0%,
+    rgba(28, 22, 16, 0.1) 5%,
+    rgba(28, 22, 16, 0.025) 14%,
+    transparent 26%
+  );
+}
+
+.gutter-right {
+  background: linear-gradient(
+    to right,
+    rgba(28, 22, 16, 0.24) 0%,
+    rgba(28, 22, 16, 0.1) 5%,
+    rgba(28, 22, 16, 0.025) 14%,
+    transparent 26%
+  );
+}
+
+/* Subtle paper curl highlight during flip */
+.page-stack-left {
+  background: repeating-linear-gradient(
+    to right,
+    #dad2c2 0px,
+    #f2ede3 1px,
+    #e2daca 2px
+  );
+}
+
+.page-stack-right {
+  background: repeating-linear-gradient(
+    to left,
+    #dad2c2 0px,
+    #f2ede3 1px,
+    #e2daca 2px
+  );
+}
+
+/* Translucent washi tape strip */
+.washi-tape {
+  background: rgba(226, 217, 198, 0.72);
+  box-shadow: 0 1px 2px rgba(20, 16, 12, 0.12);
+  backdrop-filter: blur(1px);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.18) 0px,
+    rgba(255, 255, 255, 0.18) 3px,
+    transparent 3px,
+    transparent 7px
+  );
+}
+
+/* Cinnabar stamp press animation */
+@keyframes stamp-press {
+  0% {
+    transform: scale(1.65) rotate(-14deg);
+    opacity: 0;
+    filter: blur(2px);
+  }
+  65% {
+    transform: scale(0.95) rotate(-6deg);
+    opacity: 0.96;
+    filter: blur(0);
+  }
+  100% {
+    transform: scale(1) rotate(-7deg);
+    opacity: 0.9;
+  }
+}
+
+.animate-stamp {
+  animation: stamp-press 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Silk bookmark gentle sway */
+@keyframes ribbon-sway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+
+.animate-ribbon {
+  transform-origin: top center;
+  animation: ribbon-sway 5.5s ease-in-out infinite;
+}
+
+/* Flowing warm light leak */
+@keyframes light-leak-drift {
+  0%, 100% {
+    opacity: 0.16;
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  50% {
+    opacity: 0.28;
+    transform: translate3d(5%, 3%, 0) scale(1.08);
+  }
+}
+
+.light-leak-layer {
+  background:
+    radial-gradient(circle at 14% 22%, rgba(242, 178, 92, 0.32) 0%, transparent 44%),
+    radial-gradient(circle at 86% 78%, rgba(206, 114, 72, 0.22) 0%, transparent 48%);
+  animation: light-leak-drift 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Subtle analog film grain overlay */
+.film-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.18'/%3E%3C/svg%3E");
+  opacity: 0.24;
+  mix-blend-mode: overlay;
+}
+
+/* Drop cap for documentary essay */
+.editorial-dropcap::first-letter {
+  font-family: var(--font-serif-display);
+  float: left;
+  font-size: 2.85em;
+  line-height: 0.9;
+  padding-right: 0.14em;
+  padding-top: 0.06em;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+/* Hide scrollbars cleanly inside drawers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .book-rig,
+  .foil-text {
+    transition: none !important;
+  }
+  .animate-ribbon,
+  .light-leak-layer,
+  .animate-stamp {
+    animation: none !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+/* Crisp matte white printed photobook cover (matches real printed hardcover stock) */
+.print-cover-white {
+  background-color: #faf9f6;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)' opacity='0.022'/%3E%3C/svg%3E");
+}
+
+/* Soft diagonal golden afternoon window light falling across the printed cover */
+.cover-sunlight-beam {
+  background: linear-gradient(
+    132deg,
+    transparent 24%,
+    rgba(255, 246, 224, 0.24) 32%,
+    rgba(255, 249, 232, 0.34) 39%,
+    rgba(255, 246, 224, 0.08) 47%,
+    transparent 53%,
+    transparent 61%,
+    rgba(255, 244, 214, 0.16) 66%,
+    rgba(255, 246, 224, 0.2) 70%,
+    transparent 76%
+  );
+  mix-blend-mode: soft-light;
+}
+
+/* Print stylesheet for exporting crisp physical photobook spreads */
+@media print {
+  @page {
+    size: landscape;
+    margin: 0;
+  }
+  html,
+  body,
+  #root {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+  .print-hide {
+    display: none !important;
+  }
+  .print-sheet {
+    page-break-after: always;
+    break-after: page;
+    width: 100vw !important;
+    height: 100vh !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff !important;
+  }
+  .print-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "拾光志",
+  "description": "沉浸式纪实风格3D翻页照片书，模拟真实精装画册的纸张质感、流光浮尘、手账批注与自主收录记忆体验。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
